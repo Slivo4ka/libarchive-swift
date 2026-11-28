@@ -556,6 +556,18 @@ public final class ArchiveReader {
             }
 
             Self.configure(archive: archive)
+            if let passphrase {
+                let passphraseStatus = passphrase.withCString { passwordPointer in
+                    archive_read_add_passphrase(archive, passwordPointer)
+                }
+
+                guard passphraseStatus == ARCHIVE_OK else {
+                    throw ArchiveError.cannotOpenArchive(
+                        path: fileURL.path,
+                        message: Self.errorMessage(from: archive)
+                    )
+                }
+            }
 
             let openStatus = archive_read_open_filename(archive, pathPointer, 10240)
             guard openStatus == ARCHIVE_OK else {
