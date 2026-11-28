@@ -23,9 +23,14 @@ public final class ArchiveReader {
     private static let socket = mode_t(0o140000)
 
     private let readOptions: ArchiveReadOptions
+    private let passphrase: String?
 
-    public init(readOptions: ArchiveReadOptions = .default) {
+    public init(
+        readOptions: ArchiveReadOptions = .default,
+        passphrase: String? = nil
+    ) {
         self.readOptions = readOptions
+        self.passphrase = passphrase
     }
 
     public func entries(at fileURL: URL) throws -> [ArchiveEntry] {
