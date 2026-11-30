@@ -127,7 +127,7 @@ jobs:
           git add Package.swift
           git commit -m "chore(release): prepare ${version}"
           git tag "${version}"
-          git push origin HEAD:main
+          git push origin HEAD:password-support
           git push origin "${version}"
 
           echo "release-sha=$(git rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
