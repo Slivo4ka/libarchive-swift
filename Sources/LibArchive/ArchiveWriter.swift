@@ -228,7 +228,7 @@ public final class ArchiveWriter {
 
         archive_entry_set_filetype(
             entry,
-            isDirectory ? mode_t(0o040000) : mode_t(0o100000)
+            isDirectory ? UInt32(0o040000) : UInt32(0o100000)
         )
 
         let defaultPermissions: mode_t = isDirectory
