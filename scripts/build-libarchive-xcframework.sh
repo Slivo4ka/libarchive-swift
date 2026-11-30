@@ -71,24 +71,25 @@ prepare_source() {
   mkdir -p "${SOURCE_DIR}"
   tar -xJf "${SOURCE_ARCHIVE}" --strip-components 1 -C "${SOURCE_DIR}"
   python3 - "${SOURCE_DIR}/libarchive/archive_write_set_format_iso9660.c" <<'PY'
-  import sys
-  from pathlib import Path
+import sys
+from pathlib import Path
 
-  path = Path(sys.argv[1])
-  source = path.read_text()
+path = Path(sys.argv[1])
+source = path.read_text()
 
-  function = "isofile_gen_utility_names(struct archive_write *a, struct isofile *file)"
-  start = source.index(function)
-  old = "pathname = archive_entry_pathname(file->entry);"
-  position = source.index(old, start)
+start = source.index("isofile_gen_utility_names(")
+old = "pathname = archive_entry_pathname(file->entry);"
+position = source.index(old, start)
 
-  source = source[:position] + \
-      "pathname = archive_entry_pathname_utf8(file->entry);" + \
-      source[position + len(old):]
+source = (
+    source[:position]
+    + "pathname = archive_entry_pathname_utf8(file->entry);"
+    + source[position + len(old):]
+)
 
-  path.write_text(source)
-  print("ISO UTF-8 patch applied")
-  PY
+path.write_text(source)
+print("ISO UTF-8 patch applied")
+PY
 }
 
 write_module_map() {
