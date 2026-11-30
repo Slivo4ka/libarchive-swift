@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     branches:
-      - main
+      - password-support
 
 permissions:
   contents: write
