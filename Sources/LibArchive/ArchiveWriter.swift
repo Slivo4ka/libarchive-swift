@@ -258,7 +258,7 @@ public final class ArchiveWriter {
             )
         }
     }
-
+    
     private static func writeFileData(
         from fileURL: URL,
         to writer: OpaquePointer,
@@ -271,8 +271,13 @@ public final class ArchiveWriter {
             try? handle.close()
         }
 
-        while let data = try handle.read(upToCount: 65_536),
-              !data.isEmpty {
+        while true {
+
+            let data = handle.readData(ofLength: 65_536)
+
+            guard !data.isEmpty else {
+                break
+            }
 
             try data.withUnsafeBytes { buffer in
 
