@@ -1,0 +1,22 @@
+
+name: Build LibArchive
+
+on:
+  push:
+    branches:
+      - password-support
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Build package
+        run: swift build
