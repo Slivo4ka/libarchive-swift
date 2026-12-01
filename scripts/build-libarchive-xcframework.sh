@@ -78,12 +78,12 @@ path = Path(sys.argv[1])
 source = path.read_text()
 
 start = source.index("isofile_gen_utility_names(")
-old = "pathname = archive_entry_pathname(file->entry);"
+old = "archive_entry_pathname(file->entry)"
 position = source.index(old, start)
 
 source = (
     source[:position]
-    + "pathname = archive_entry_pathname_utf8(file->entry);"
+    + "archive_entry_pathname_utf8(file->entry)"
     + source[position + len(old):]
 )
 
