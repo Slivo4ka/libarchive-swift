@@ -2,8 +2,8 @@
 
 import PackageDescription
 
-let packageVersion = "0.1.11"
-let cArchiveChecksum = "beb32c2ff5d781dadc7f6875fdd8237606f52028a3b9a3690a057da856f161f3"
+let packageVersion = "0.1.14"
+let cArchiveChecksum = "622cb3795674d36eca85d5845d01694bcd77dc19398df75c5f5681cd282493ce"
 
 let package = Package(
     name: "LibArchive",
