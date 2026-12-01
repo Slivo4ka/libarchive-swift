@@ -54,7 +54,7 @@ jobs:
 
   build-binary:
     name: Build binary artifact
-    runs-on: macos-15
+    runs-on: macos-15-intel
     needs: detect-version
     if: needs.detect-version.outputs.changed == 'true'
     outputs:
@@ -86,7 +86,7 @@ jobs:
 
   update-manifest:
     name: Update package manifest
-    runs-on: macos-15
+    runs-on: macos-15-intel
     needs:
       - detect-version
       - build-binary
